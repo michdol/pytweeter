@@ -1,19 +1,9 @@
-# Virtual environments
 .venv/
-venv/
-
-# Python cache & build artifacts
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
-
-# Local SQLite databases
 *.db
 *.sqlite
 *.sqlite3
-
-# Editor settings
-.vscode/
-.idea/
