@@ -8,3 +8,7 @@ class UserAlreadyExists(TweeterError):
 
 class UserNotFound(TweeterError):
     """Raised when a user cannot be found."""
+
+
+class InvalidUsername(TweeterError):
+    """Raised when creating a user with invalid username."""

@@ -1,6 +1,6 @@
 import pytest
 from tweeter.service.exceptions import (
-    # InvalidUsername, TODO: Add this exception in exceptions.py
+    InvalidUsername,
     UserAlreadyExists,
     UserNotFound,
 )
@@ -55,7 +55,5 @@ def test_create_duplicate_username_raises(user_service):
     ],
 )
 def test_create_user_invalid_username_raises(user_service, bad_username):
-    # TODO: uncomment this test after implementing InvalidUsername exception
-    pass
-    # with pytest.raises(InvalidUsername):
-    #     user_service.create_user(bad_username)
+    with pytest.raises(InvalidUsername):
+        user_service.create_user(bad_username)
