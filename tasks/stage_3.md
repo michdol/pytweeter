@@ -10,6 +10,8 @@ You have working services and a raw SQL database. Now you will:
 ---
 
 ## Run Loop (Keep This Open)
+
+From me: probably those will fail in the beginning, you need to add the FastAPI app first - I'll help you with that.
 ```bash
 # Part A: Test SQLAlchemy storage
 uv run pytest --db=sqlalchemy -x --tb=short
@@ -32,16 +34,18 @@ uv run fastapi dev src/tweeter/main.py
 ## Files You Will Touch
 * `src/tweeter/database/sqlalchemy_db.py` *(Create this file)*
 * `src/tweeter/api/schemas.py` *(Create this file)*
-* `src/tweeter/api/dependencies.py` *(Create this file)*
+* `src/tweeter/api/dependencies.py` *(Already exists)*
 * `src/tweeter/api/routes.py` *(Create this file)*
-* `src/tweeter/api/app.py` *(Already in repo)*
-* `src/tweeter/main.py` *(Export `app = create_app()`)*
+* `src/tweeter/api/app.py` *(Already exists)*
+* `src/tweeter/main.py` *(Export `app = create_app()`)* - when you do this, the `Part B` command should run correctly.
 
 *(Do NOT touch `src/tweeter/service/` or `tests/test_service.py`.)*
 
 ---
 
 ## Checklist
+
+From me: These could be difficult. If you can't proceed yourself, come for help.
 
 ### Part A: SQLAlchemy Storage (`src/tweeter/database/sqlalchemy_db.py`)
 1. **Define ORM Models (`DeclarativeBase`):**
@@ -58,7 +62,7 @@ uv run fastapi dev src/tweeter/main.py
 ---
 
 ### Part B: Pydantic Schemas (`src/tweeter/api/schemas.py`)
-Create `BaseModel` classes for JSON payloads:
+Create classes inheriting from `BaseModel` for JSON payloads:
 - [ ] `CreateUserRequest` (`username: str`)
 - [ ] `UserResponse` (`id: int`, `username: str`)
 - [ ] `CreateTweetRequest` (`user_id: int`, `contents: str`)
@@ -85,6 +89,8 @@ Create `BaseModel` classes for JSON payloads:
 ---
 ### Part D: Test Your API Endpoints (`tests/test_api.py`)
 Use FastAPI's `TestClient` and `app.dependency_overrides` to test your HTTP routes against a fast `InMemoryDatabase` (without touching `tweeter.db`):
+
+From me: probably you will need my help with this.
 
 ```python
 import pytest

@@ -1,4 +1,4 @@
-from tweeter.database.protocol import DatabaseProtocol
+from tweeter.service.protocol import DatabaseProtocol
 from tweeter.service.domain_models import User
 
 

@@ -3,7 +3,7 @@ from typing import Annotated
 
 from fastapi import Depends
 
-from tweeter.database.protocol import DatabaseProtocol
+from tweeter.service.protocol import DatabaseProtocol
 from tweeter.database.sqlalchemy_db import SQLAlchemyDatabase
 from tweeter.service.user import UserService
 

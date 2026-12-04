@@ -30,7 +30,9 @@ uv run pytest --db=rawsql -x --tb=short
 ## File You Will Touch
 * `src/tweeter/database/raw_sql.py` *(Create this file)*
 
-*(Do NOT touch `src/tweeter/service/` or `tests/`.)*
+Add any file you feel is needed. <whisper>tests...</whisper>
+
+*(Do NOT touch `src/tweeter/service/`.)*
 
 ---
 

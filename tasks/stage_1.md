@@ -22,8 +22,9 @@ uv run pytest -x --tb=short
 * `src/tweeter/service/tweet.py`
 
 *When implementing UserService in `src/tweeter/service/user.py` - do not edit `protocol.py` or `tests/`.*
+*Add your own tests if you find them necessary.*
+*Hint: test each component in a dedicated test file.*
 *When implementing TweetService in `src/tweeter/service/tweet.py` - create tests/test_tweet_service.py and write your own tests there.*
-
 
 ---
 
@@ -43,6 +44,8 @@ Implement `DatabaseProtocol` using Python `dict`s:
 - [ ] `create_tweet(user_id, contents)` -> raise `UserNotFound` if user missing in the database
 - [ ] `get_tweets_by_user(user_id)` -> raise `UserNotFound` if user missing in the database
 
+*Hint: Read docstrings in protocol.DatabaseProtocol. They describe required behavior.*
+
 ### 3. Services (`src/tweeter/service/user.py` & `tweet.py`)
 - [ ] **Username rules:** 3–20 chars, alphanumeric only -> else raise `InvalidUsername`
 - [ ] **Tweet rules:** strip whitespace, 1–280 chars -> else raise `InvalidTweet`
@@ -54,3 +57,4 @@ Implement `DatabaseProtocol` using Python `dict`s:
 - [ ] `uv run pytest` passes 100% (0 failures)
 - [ ] `src/tweeter/main.py` runs without errors (`uv run python -m tweeter.main`)
 - [ ] Changes committed and pushed to your branch
+- [ ] Pull request master <- {YOUR_BRANCH_NAME} created

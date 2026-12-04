@@ -61,7 +61,6 @@ Your core package layout stays consistent across all stages. You will only add n
         ├── main.py                 # Entrypoint (CLI playground -> FastAPI app in Stage 3)
         ├── database/
         │   ├── __init__.py
-        │   ├── protocol.py         # DatabaseProtocol interface
         │   ├── in_memory.py        # Stage 1: dict-based storage
         │   ├── raw_sql.py          # Stage 2: sqlite3 + handwritten SQL
         │   └── sqlalchemy_db.py    # Stage 3: SQLAlchemy ORM storage
@@ -69,8 +68,9 @@ Your core package layout stays consistent across all stages. You will only add n
         │   ├── __init__.py
         │   ├── domain_models.py    # User, Tweet dataclasses
         │   ├── exceptions.py       # Domain errors (UserNotFound, UserAlreadyExists, etc.)
-        │   ├── user.py             # UserService
-        │   └── tweet.py            # TweetService
+        │   ├── protocol.py         # DatabaseProtocol interface
+        │   ├── tweet.py            # TweetService
+        │   └── user.py             # UserService
         └── api/                    # Stage 3: Web layer
             ├── __init__.py
             ├── app.py              # FastAPI app factory & global exception handlers
