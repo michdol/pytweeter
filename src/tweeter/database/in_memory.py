@@ -4,6 +4,7 @@ from tweeter.service.domain_models import User, Tweet
 class InMemoryDatabase:
     def create_user(self, username: str) -> User:
         """Creates a user with the given username.
+        Assigns unique id: int to new users.
 
         Args:
             username: Unique name of the user.
@@ -43,6 +44,7 @@ class InMemoryDatabase:
 
     def create_tweet(self, user_id: int, contents: str) -> Tweet:
         """Creates and persists a new tweet for a user.
+        Assigns unique id: int to new tweets.
 
         Args:
             user_id: Unique identifier of the user authoring the tweet.
